@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Egyptian Game - King & Writing</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #222, #000);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    background: rgba(0,0,0,0.85);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px gold;
+}
+
+h1 {
+    font-size: 40px;
+    color: gold;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.choice {
+    background: gold;
+}
+
+.choice:hover {
+    background: darkgoldenrod;
+    transform: scale(1.1);
+}
+
+#result {
+    margin-top: 25px;
+    font-size: 24px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>👑 King & Writing ✍️</h1>
+    <p>Choose before flipping the coin:</p>
+
+    <button class="choice" onclick="play('King')">👑 King</button>
+    <button class="choice" onclick="play('Writing')">✍️ Writing</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function play(userChoice) {
+    let randomResult = Math.random() < 0.5 ? "King" : "Writing";
+
+    if (userChoice === randomResult) {
+        document.getElementById("result").innerHTML =
+            "🪙 Result: " + randomResult + "<br> 🎉 You Win!";
+    } else {
+        document.getElementById("result").innerHTML =
+            "🪙 Result: " + randomResult + "<br> ❌ You Lose!";
+    }
+}
+</script>
+
+</body>
+</html>
